@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Sự Cố & Yêu Cầu Cập Nhật | ShareAppModVietHoaAppAndroidVN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090d16 0%, #111927 45%, #191627 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-bg-hover: rgba(255, 255, 255, 0.09);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-border-focus: rgba(56, 189, 248, 0.65);
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --telegram-blue: #229ED9;
+            --telegram-gradient: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #f43f5e;
+            --success: #10b981;
+            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 28px 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Orbs for Glassmorphism Depth */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 14s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 360px;
+            height: 360px;
+            background: rgba(56, 189, 248, 0.22);
+            top: -80px;
+            left: -60px;
+        }
+
+        .orb-2 {
+            width: 420px;
+            height: 420px;
+            background: rgba(129, 140, 248, 0.2);
+            bottom: -100px;
+            right: -80px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 240px;
+            height: 240px;
+            background: rgba(34, 158, 217, 0.18);
+            top: 45%;
+            left: 55%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -30px) scale(1.08); }
+        }
+
+        /* Main Glass Card */
+        .glass-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 620px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 36px 32px;
+            box-shadow: var(--shadow-glass), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(24px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .channel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(34, 158, 217, 0.14);
+            border: 1px solid rgba(34, 158, 217, 0.35);
+            color: #7dd3fc;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 14px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .channel-badge:hover {
+            background: rgba(34, 158, 217, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #ffffff, #bae6fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* Form Elements */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-grid .form-group {
+            margin-bottom: 0;
+        }
+
+        label.field-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #e2e8f0;
+            margin-bottom: 9px;
+        }
+
+        .req {
+            color: var(--danger);
+            margin-left: 3px;
+            font-weight: 800;
+        }
+
+        .optional-tag {
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: none;
+            color: var(--text-muted);
+            letter-spacing: 0;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 13px 16px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            background: rgba(15, 23, 42, 0.78);
+            border-color: var(--glass-border-focus);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 92px;
+            line-height: 1.5;
+        }
+
+        /* Issue Category Radio Cards */
+        .issue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .issue-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .issue-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .issue-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.22s ease;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .issue-option:hover .issue-card {
+            background: var(--glass-bg-hover);
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateX(3px);
+        }
+
+        .issue-option input[type="radio"]:checked + .issue-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.16));
+            border-color: var(--accent-primary);
+            box-shadow: 0 6px 20px -6px rgba(56, 189, 248, 0.35);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .radio-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .issue-option input[type="radio"]:checked + .issue-card .radio-indicator {
+            border-color: var(--accent-primary);
+            background: var(--accent-primary);
+        }
+
+        .issue-option input[type="radio"]:checked + .issue-card .radio-indicator::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #090d16;
+        }
+
+        /* Live Preview Box */
+        .preview-box {
+            background: rgba(9, 13, 22, 0.62);
+            border: 1px dashed rgba(56, 189, 248, 0.32);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #7dd3fc;
+            margin-bottom: 8px;
+        }
+
+        .preview-content {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            white-space: pre-line;
+            line-height: 1.55;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* Primary Direct Telegram CTA Button */
+        .btn-telegram {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: var(--telegram-gradient);
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 12px 28px -6px rgba(34, 158, 217, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-telegram::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-telegram:hover::before {
+            left: 100%;
+        }
+
+        .btn-telegram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px -6px rgba(34, 158, 217, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-telegram:active {
+            transform: translateY(0);
+        }
+
+        /* Validation Toast / Alert */
+        .error-banner {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #fda4af;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: #7dd3fc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 560px) {
+            .glass-container {
+                padding: 26px 18px;
+                border-radius: 22px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Background Glows -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <main class="glass-container">
+        <header class="header">
+            <a href="https://t.me/ShareAppModVietHoaAppAndroidVN" target="_blank" rel="noopener noreferrer" class="channel-badge">
+                <span class="pulse-dot"></span>
+                <span>@ShareAppModVietHoaAppAndroidVN</span>
+            </a>
+            <h1>Trung Tâm Báo Cáo & Hỗ Trợ App</h1>
+            <p>Điền thông tin bên dưới để gửi báo cáo lỗi hoặc yêu cầu cập nhật trực tiếp tới đội ngũ Admin qua Telegram.</p>
+        </header>
+
+        <form id="reportForm" novalidate>
+            <!-- App Name & Version -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="appName" class="field-label">
+                        <span>TÊN ỨNG DỤNG <span class="req">*</span></span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="appName" placeholder="VD: CapCut Pro, Spotify..." required autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="appVersion" class="field-label">
+                        <span>PHIÊN BẢN ỨNG DỤNG <span class="req">*</span></span>
+                    </label>
+                    <div class="input-wrapper">
+                        <input type="text" id="appVersion" placeholder="VD: v12.4.0 hoặc Mới nhất" required autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Issue Category -->
+            <div class="form-group">
+                <label class="field-label">
+                    <span>PHÂN LOẠI SỰ CỐ <span class="req">*</span></span>
+                </label>
+                <div class="issue-list" role="radiogroup" aria-label="Phân loại sự cố">
+                    <label class="issue-option">
+                        <input type="radio" name="issueType" value="💥 Lỗi văn ứng dụng (Crash)" checked>
+                        <div class="issue-card">
+                            <span>💥 Lỗi văn ứng dụng (Crash)</span>
+                            <span class="radio-indicator"></span>
+                        </div>
+                    </label>
+
+                    <label class="issue-option">
+                        <input type="radio" name="issueType" value="🔒 Tính năng VIP / Premium / Pro không hoạt động">
+                        <div class="issue-card">
+                            <span>🔒 Tính năng VIP / Premium / Pro không hoạt động</span>
+                            <span class="radio-indicator"></span>
+                        </div>
+                    </label>
+
+                    <label class="issue-option">
+                        <input type="radio" name="issueType" value="🇻🇳 Lỗi dịch thuật / Việt hóa thiếu">
+                        <div class="issue-card">
+                            <span>🇻🇳 Lỗi dịch thuật / Việt hóa thiếu</span>
+                            <span class="radio-indicator"></span>
+                        </div>
+                    </label>
+
+                    <label class="issue-option">
+                        <input type="radio" name="issueType" value="🔄 Yêu cầu cập nhật phiên bản mới">
+                        <div class="issue-card">
+                            <span>🔄 Yêu cầu cập nhật phiên bản mới</span>
+                            <span class="radio-indicator"></span>
+                        </div>
+                    </label>
+
+                    <label class="issue-option">
+                        <input type="radio" name="issueType" value="📝 Lỗi khác">
+                        <div class="issue-card">
+                            <span>📝 Lỗi khác</span>
+                            <span class="radio-indicator"></span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Additional Details (Optional for richer bug reports) -->
+            <div class="form-group">
+                <label for="deviceInfo" class="field-label">
+                    <span>THIẾT BỊ & ANDROID</span>
+                    <span class="optional-tag">Không bắt buộc</span>
+                </label>
+                <input type="text" id="deviceInfo" placeholder="VD: Samsung S23 Ultra - Android 14 (giúp fix lỗi nhanh hơn)">
+            </div>
+
+            <div class="form-group">
+                <label for="description" class="field-label">
+                    <span>MÔ TẢ CHI TIẾT</span>
+                    <span class="optional-tag">Không bắt buộc</span>
+                </label>
+                <textarea id="description" placeholder="Mô tả bước gây lỗi hoặc link phiên bản mới nếu có..."></textarea>
+            </div>
+
+            <!-- Live Message Preview -->
+            <div class="preview-box">
+                <div class="preview-header">
+                    <span>Xem trước nội dung gửi Telegram</span>
+                    <span>Tự động đính kèm</span>
+                </div>
+                <div class="preview-content" id="livePreview"></div>
+            </div>
+
+            <!-- Error Alert -->
+            <div class="error-banner" id="errorBanner">
+                <span>⚠️</span>
+                <span id="errorText">Vui lòng nhập đầy đủ Tên ứng dụng và Phiên bản ứng dụng!</span>
+            </div>
+
+            <!-- Direct Telegram Link Button (No manual copy needed) -->
+            <a id="telegramSendBtn"
+               href="https://t.me/ShareAppModVietHoaAppAndroidVN"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-telegram">
+                <span>✈️ Mở Telegram & Gửi Ngay</span>
+            </a>
+        </form>
+
+        <footer class="footer">
+            Cộng đồng chia sẻ App Mod & Việt Hóa Android:
+            <a href="https://t.me/ShareAppModVietHoaAppAndroidVN" target="_blank" rel="noopener noreferrer">
+                t.me/ShareAppModVietHoaAppAndroidVN
+            </a>
+        </footer>
+    </main>
+
+    <script>
+        const appNameInput = document.getElementById('appName');
+        const appVersionInput = document.getElementById('appVersion');
+        const deviceInfoInput = document.getElementById('deviceInfo');
+        const descriptionInput = document.getElementById('description');
+        const issueRadios = document.querySelectorAll('input[name="issueType"]');
+        const livePreview = document.getElementById('livePreview');
+        const telegramSendBtn = document.getElementById('telegramSendBtn');
+        const errorBanner = document.getElementById('errorBanner');
+
+        const BASE_TELEGRAM_URL = 'https://t.me/ShareAppModVietHoaAppAndroidVN';
+
+        function getSelectedIssue() {
+            for (const radio of issueRadios) {
+                if (radio.checked) return radio.value;
+            }
+            return '💥 Lỗi văn ứng dụng (Crash)';
+        }
+
+        function buildReportText() {
+            const name = appNameInput.value.trim() || '[Chưa nhập tên ứng dụng]';
+            const version = appVersionInput.value.trim() || '[Chưa nhập phiên bản]';
+            const issue = getSelectedIssue();
+            const device = deviceInfoInput.value.trim();
+            const desc = descriptionInput.value.trim();
+
+            let lines = [
+                '🛠️ BÁO CÁO SỰ CỐ / YÊU CẦU APP',
+                '━━━━━━━━━━━━━━━━━━━━━━',
+                `📱 Tên ứng dụng: ${name}`,
+                `🏷️ Phiên bản: ${version}`,
+                `⚠️ Phân loại: ${issue}`
+            ];
+
+            if (device) {
+                lines.push(`📲 Thiết bị: ${device}`);
+            }
+            if (desc) {
+                lines.push(`📝 Chi tiết: ${desc}`);
+            }
+
+            lines.push('━━━━━━━━━━━━━━━━━━━━━━');
+            lines.push('🔗 Kênh: @ShareAppModVietHoaAppAndroidVN');
+
+            return lines.join('\n');
+        }
+
+        function updateState() {
+            const reportText = buildReportText();
+            livePreview.textContent = reportText;
+
+            // Attach encoded ?text= directly to the Telegram link so user doesn't need to copy
+            const encodedText = encodeURIComponent(reportText);
+            telegramSendBtn.href = `${BASE_TELEGRAM_URL}?text=${encodedText}`;
+        }
+
+        // Real-time listeners
+        [appNameInput, appVersionInput, deviceInfoInput, descriptionInput].forEach(el => {
+            el.addEventListener('input', () => {
+                errorBanner.style.display = 'none';
+                updateState();
+            });
+        });
+
+        issueRadios.forEach(radio => {
+            radio.addEventListener('change', updateState);
+        });
+
+        // Validate required fields before opening Telegram link
+        telegramSendBtn.addEventListener('click', function(e) {
+            const nameVal = appNameInput.value.trim();
+            const versionVal = appVersionInput.value.trim();
+
+            if (!nameVal || !versionVal) {
+                e.preventDefault();
+                errorBanner.style.display = 'flex';
+                if (!nameVal) {
+                    appNameInput.focus();
+                } else {
+                    appVersionInput.focus();
+                }
+                return;
+            }
+
+            errorBanner.style.display = 'none';
+            updateState();
+        });
+
+        // Initialize preview on load
+        updateState();
+    </script>
+</body>
+</html>
